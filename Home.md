@@ -22,10 +22,8 @@ Welcome to the AI Coach Platform wiki. This is the central knowledge base for ar
 | Pages | 19 |
 | Shared Components | 27 |
 | E2E Tests | 13 |
-| Specifications | 0
-0 |
-| Plans | 0
-0 |
+| Specifications | 1 |
+| Plans | 1 |
 <!-- STATS_END -->
 
 ## Solution Overview
