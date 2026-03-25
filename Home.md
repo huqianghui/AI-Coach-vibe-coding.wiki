@@ -19,7 +19,7 @@ Welcome to the AI Coach Platform wiki. This is the central knowledge base for ar
 | API Routers | 11 |
 | ORM Models | 9 |
 | Backend Tests | 58 |
-| Pages | 27 |
+| Pages | 29 |
 | Shared Components | 27 |
 | E2E Tests | 18 |
 | Specifications | 1 |
