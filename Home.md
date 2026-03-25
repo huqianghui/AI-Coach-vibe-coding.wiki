@@ -16,10 +16,10 @@ Welcome to the AI Coach Platform wiki. This is the central knowledge base for ar
 <!-- STATS_START -->
 | Metric | Count |
 |--------|-------|
-| API Routers | 9 |
-| ORM Models | 8 |
-| Backend Tests | 44 |
-| Pages | 25 |
+| API Routers | 11 |
+| ORM Models | 9 |
+| Backend Tests | 52 |
+| Pages | 27 |
 | Shared Components | 27 |
 | E2E Tests | 16 |
 | Specifications | 1 |
