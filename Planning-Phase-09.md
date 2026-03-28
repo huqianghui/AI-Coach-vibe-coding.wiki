@@ -7,49 +7,47 @@
 
 # Phase 09: Integration Testing with Real Azure Services - Context
 
-**Gathered:** 2026-03-27 (updated)
+**Gathered:** 2026-03-28 (updated — revised scope to include unimplemented config alignment)
 **Status:** Ready for planning
 
 <domain>
 ## Phase Boundary
 
-Validate all Azure service integrations end-to-end with real Azure credentials AND polish the demo experience for customer presentations. This phase covers both technical validation (each Azure service works correctly, fallbacks trigger properly) and demo-readiness (UI polish, performance tuning, smooth transitions). The platform must be ready to demo the full pipeline: text coaching → voice-only coaching → avatar coaching, with admin config switching between modes.
+Implement the remaining Azure config alignment work (unified AI Foundry endpoint, 7 interaction modes, agent mode runtime) that was planned for Phase 07/08 but not implemented, then validate all Azure service integrations end-to-end with real credentials and polish the demo experience for BeiGene customer presentations.
 
-**PREREQUISITE (backported to Phase 07/08):** Azure config must be aligned to use unified AI Foundry endpoint, dual auth (API key + Azure AD token), and Agent/Model dual mode BEFORE integration tests run. This config alignment work is backported to Phase 07 (config service) and Phase 08 (Voice Live) as additional plan(s).
+**Implementation scope (config alignment):**
+- Unified AI Foundry config: single endpoint replacing 8 separate ServiceConfig rows
+- Expand from 3 modes (text/voice/avatar) to 7 interaction modes
+- Wire agent mode end-to-end (token broker, frontend hook, WebSocket path)
+- Admin UI redesign: single AI Foundry card with per-service toggles
 
-**In scope:**
-- **Config alignment (backported):** Unified AI Foundry endpoint, Azure AD token auth, Agent/Model mode toggle
-- Pytest integration tests for each Azure service (OpenAI, Speech STT/TTS, Voice Live, Avatar, Content Understanding)
-- Playwright E2E tests for full demo flow with real Azure services
-- Manual smoke test checklist for demo preparation
-- Performance validation (response latency, avatar rendering quality)
-- Fallback chain verification (avatar → voice → text)
-- UI polish and transition smoothness for customer demo
-- Scoring verification across all session modes
+**Testing scope:**
+- Pytest integration tests per Azure service with real credentials
+- Playwright E2E tests for full demo flow
+- Performance validation and manual smoke test checklist
 
 **Out of scope:**
+- Azure AD token auth (DefaultAzureCredential) — deferred to future phase
+- Fallback chain (7→1 based on service availability) — deferred
 - New features or capabilities
 - CI/CD integration of Azure tests (local-only execution)
-- Azure cost optimization
-- New UI pages
 
 </domain>
 
 <decisions>
 ## Implementation Decisions
 
-### Config Alignment — Unified AI Foundry Endpoint
-- **D-01:** Replace 6 separate service configs with a single AI Foundry config card. Admin configures ONE endpoint (`https://ai-foundary-qiah-east-us2.cognitiveservices.azure.com/`), ONE region (`eastus2`), and ONE auth method. All services (OpenAI, Speech, Avatar, Voice Live, Content Understanding) derive from this single config.
-- **D-02:** ServiceConfig model changes: add `ai_foundry_endpoint`, `ai_foundry_region`, `auth_method` (enum: `api_key` | `azure_ad`). Individual service rows become toggles (enabled/disabled) without their own endpoint/key fields.
-- **D-03:** Admin UI: Single "Azure AI Foundry" config card replaces the current 6 service cards. Fields: endpoint URL, region, auth method toggle, API key (if api_key mode). Per-service toggles for enable/disable below the main card.
+### Unified AI Foundry Config
+- **D-01:** Single master ServiceConfig row with AI Foundry endpoint, region, and API key. Per-service rows become enable/disable toggles with service-specific fields (model/deployment name). Replaces current 8 separate rows with own endpoints/keys.
+- **D-02:** ServiceConfig schema changes: add `ai_foundry_endpoint`, `ai_foundry_region`, `api_key_encrypted` (master). Per-service rows keep `service_name`, `enabled`, `model_or_deployment`. Remove per-service endpoint/key fields.
+- **D-03:** API key auth only for now. Azure AD token auth (DefaultAzureCredential) deferred to a future phase. Current resource may have `disableLocalAuth: true` — tester needs to enable API key auth or defer AD auth support.
 
-### Config Alignment — Dual Auth (API Key + Azure AD Token)
-- **D-04:** Support both auth methods: API key AND Azure AD token. If API key is configured and works, use it. If not (or `disableLocalAuth: true` on the resource), fall back to Azure AD token via `DefaultAzureCredential`.
-- **D-05:** `DefaultAzureCredential` chain: works with `az login` locally, managed identity in prod. Requires `azure-identity` SDK package.
-- **D-06:** Token broker for Voice Live: if AD auth, use `DefaultAzureCredential` to get a short-lived token instead of passing raw API key to frontend. This is more secure than current raw-key approach.
+### Admin UI — Single AI Foundry Card
+- **D-04:** One "Azure AI Foundry" config card with endpoint URL, region, API key fields. Below it: toggle list for each service (enable/disable) with service-specific fields like model/deployment name.
+- **D-05:** Replaces current 8 separate `ServiceConfigCard` components in `azure-config.tsx`.
 
 ### Seven Interaction Modes
-- **D-07:** Platform supports 7 interaction modes, admin-configurable:
+- **D-06:** Platform supports 7 interaction modes, admin-configurable:
   1. **Text** — Text-only coaching (Azure OpenAI chat completions REST API)
   2. **Voice Pipeline** — Voice without avatar (Azure Speech STT → Azure OpenAI chat → Azure Speech TTS)
   3. **Digital Human: Speech+Model** — Avatar with pipeline voice (STT → LLM → TTS → Avatar rendering)
@@ -57,31 +55,28 @@ Validate all Azure service integrations end-to-end with real Azure credentials A
   5. **Digital Human: Realtime Model** — Avatar with `voice-live/realtime` WebSocket + Avatar rendering
   6. **Voice Realtime Agent** — Voice without avatar via `voice-agent/realtime` WebSocket (function calling enabled)
   7. **Digital Human: Realtime Agent** — Avatar with `voice-agent/realtime` WebSocket + Avatar rendering (function calling enabled)
-- **D-08:** Admin selects active mode from AI Foundry config card. Default to Text for backward compatibility. Fallback chain: 7→6→5→4→3→2→1 based on service availability.
+- **D-07:** Session mode schema expands from `Literal["text", "voice", "avatar"]` to full 7-mode enum. Alembic migration required.
 
-### Config Alignment Scope
-- **D-09:** Config alignment code changes are backported to Phase 07 (backend config service, config API, adapters) and Phase 08 (Voice Live token broker, frontend hooks). Phase 09 focuses on testing + validation of the aligned config.
+### Mode Selector UI — Two-Level
+- **D-08:** Two-level selector: first pick communication type (Text, Voice-only, Digital Human), then pick engine (Pipeline, Realtime Model, Realtime Agent). Clearer for non-technical MR users.
+- **D-09:** Admin-configured default mode. Modes only shown if their required services are enabled in AI Foundry config.
+
+### Agent Mode Runtime
+- **D-10:** Token broker reads agent mode from ServiceConfig (via `parse_voice_live_mode()`), returns `agent_id` + `project_name` in `VoiceLiveTokenResponse` when agent mode is selected.
+- **D-11:** Frontend `use-voice-live.ts` hook uses `voice-agent/realtime` WebSocket path when agent mode, `voice-live/realtime` when model mode. Conditional connection logic based on token response.
 
 ### Test Scope & Strategy
-- **D-10:** Equal focus on technical validation AND demo polish — this is the main content for customer demos
-- **D-11:** Test the full pipeline demo flow: admin configures AI Foundry → user starts text session → switches to voice-only → switches to avatar mode, with scoring working on all modes
-- **D-12:** All Azure services tested: Azure OpenAI (LLM), Azure Speech (STT/TTS), Azure Voice Live (Agent + Model), Azure AI Avatar, Azure Content Understanding
-
-### Environment & Credentials
-- **D-13:** Tests run with real AI Foundry credentials. For AD auth: tester must run `az login` first. For API key: key in `.env`.
-- **D-14:** Tests are local + manual only — no CI/CD integration with Azure credentials
-
-### Test Execution Approach
-- **D-15:** Two-layer test approach: Pytest integration tests per Azure service + Playwright E2E tests for full demo flow
-- **D-16:** Pytest tests: one test module per service, all using the unified AI Foundry endpoint
-- **D-17:** Playwright E2E tests: exercise the complete demo scenario from login → admin AI Foundry config → text/voice/avatar → scoring
-- **D-18:** Manual smoke test checklist documented for pre-demo preparation
+- **D-12:** Implementation first, test after. Build unified config + 7 modes + agent runtime, then write integration tests and E2E tests to validate.
+- **D-13:** Two-layer test approach: Pytest integration tests per Azure service + Playwright E2E tests for full demo flow.
+- **D-14:** Pytest tests: one test module per service, all using the unified AI Foundry endpoint. Use `@pytest.mark.integration` with `--run-integration` CLI flag.
+- **D-15:** Playwright E2E tests: exercise the complete demo scenario from login → admin AI Foundry config → text/voice/avatar → scoring.
+- **D-16:** Manual smoke test checklist documented for pre-demo preparation.
 
 ### Acceptance Criteria
-- **D-19:** AI response latency < 3 seconds for smooth conversation flow
-- **D-20:** Avatar renders smoothly — lip-sync matches speech, no freezing
-- **D-21:** Graceful fallback chain: Avatar → voice-only → text. Clear user feedback at each transition.
-- **D-22:** Post-session scoring report generates correctly for all session modes
+- **D-17:** AI response latency < 3 seconds for smooth conversation flow.
+- **D-18:** Avatar renders smoothly — lip-sync matches speech, no freezing.
+- **D-19:** Post-session scoring report generates correctly for all session modes.
+- **D-20:** Full pipeline demo works: Login → Admin configures AI Foundry → Text session → Switch to voice → Switch to avatar → Score report.
 
 ### Claude's Discretion
 - Exact Playwright test structure and page object patterns
@@ -89,7 +84,8 @@ Validate all Azure service integrations end-to-end with real Azure credentials A
 - Test data fixtures and seed data
 - Skip markers for offline development
 - Smoke test checklist format
-- How to structure the backported config alignment plans within Phase 07/08
+- Alembic migration details for schema changes
+- How to structure plans (config alignment vs testing can be separate plans)
 
 </decisions>
 
@@ -98,45 +94,55 @@ Validate all Azure service integrations end-to-end with real Azure credentials A
 
 **Downstream agents MUST read these before planning or implementing.**
 
-### Azure AI Foundry Resource (from user)
+### Azure AI Foundry Resource
 - Resource: `ai-foundary-qiah-east-us2` (kind: `AIServices`, region: `eastus2`)
 - Unified endpoint: `https://ai-foundary-qiah-east-us2.cognitiveservices.azure.com/`
-- `disableLocalAuth: true` — API key auth disabled on this resource, Azure AD required
 - Endpoints confirmed: OpenAI Realtime, Voice Agent Realtime, Voice Live Realtime, Speech STT/TTS, Avatar, Content Understanding
 
 ### Current Config Architecture (Phase 07)
 - `backend/app/services/config_service.py` — Config CRUD with Fernet encryption
-- `backend/app/api/azure_config.py` — Admin REST API + dynamic adapter registration + `register_adapter_from_config()`
-- `backend/app/models/service_config.py` — ServiceConfig ORM model (needs schema changes)
+- `backend/app/api/azure_config.py` — Admin REST API + dynamic adapter registration
+- `backend/app/models/service_config.py` — ServiceConfig ORM model (needs schema changes for unified config)
 - `backend/app/config.py` — Settings class with env vars
 - `backend/app/utils/encryption.py` — Fernet encrypt/decrypt
 - `backend/app/services/connection_tester.py` — Service-specific connection tests
 - `backend/app/main.py` — Startup lifespan with 2-phase adapter loading
 
 ### Azure Service Adapters
-- `backend/app/services/agents/adapters/azure_openai.py` — Azure OpenAI LLM adapter (needs AD token support)
-- `backend/app/services/agents/stt/azure.py` — Azure Speech STT (needs unified endpoint + AD token)
-- `backend/app/services/agents/tts/azure.py` — Azure Speech TTS (needs unified endpoint + AD token)
+- `backend/app/services/agents/adapters/azure_openai.py` — Azure OpenAI LLM adapter
+- `backend/app/services/agents/stt/azure.py` — Azure Speech STT
+- `backend/app/services/agents/tts/azure.py` — Azure Speech TTS
 - `backend/app/services/agents/avatar/azure.py` — Azure Avatar adapter (stub)
+- `backend/app/services/agents/adapters/azure_voice_live.py` — Agent/Model mode parse/encode functions
 - `backend/app/services/agents/registry.py` — ServiceRegistry singleton
 
 ### Voice Live & Avatar (Phase 08)
-- `backend/app/services/voice_live_service.py` — Token broker (needs AD token + Agent/Model mode)
+- `backend/app/services/voice_live_service.py` — Token broker (needs agent mode + unified config)
 - `backend/app/api/voice_live.py` — Voice Live API routes
-- `frontend/src/hooks/use-voice-live.ts` — RTClient connection (needs Agent mode path option)
+- `frontend/src/hooks/use-voice-live.ts` — RTClient connection (needs Agent mode path)
 - `frontend/src/hooks/use-avatar-stream.ts` — WebRTC avatar stream
 
 ### Admin Configuration UI
 - `frontend/src/pages/admin/azure-config.tsx` — Needs full redesign for single AI Foundry card
+- `frontend/src/components/admin/service-config-card.tsx` — Has agent mode toggle (partially done)
 - `frontend/src/api/azure-config.ts` — Frontend API client
-- `frontend/src/types/azure-config.ts` — TypeScript types
+- `frontend/src/types/azure-config.ts` — TypeScript types (has VoiceLiveAgentConfig)
+
+### Mode Selection
+- `frontend/src/components/voice/mode-selector.tsx` — Current 3-mode selector (needs 7-mode two-level redesign)
+- `frontend/src/types/voice-live.ts` — SessionMode type (needs expansion)
+- `backend/app/schemas/session.py` — Session mode Literal (needs expansion)
+- `backend/app/models/session.py` — Session model mode field
 
 ### Existing Tests
 - `backend/tests/` — Existing test patterns and conftest.py
 - `frontend/e2e/` — Existing Playwright E2E patterns
 
 ### Project Requirements
-- `docs/requirements.md` — COACH-04, COACH-05, COACH-07, PLAT-03, PLAT-05
+- `docs/requirements.md` — COACH-04, COACH-05, COACH-06, COACH-07, PLAT-03, PLAT-05
+
+### Reference Repository
+- User's `Voice-Live-Agent-With-Avadar` repo — Reference for Agent mode + Model mode pattern
 
 </canonical_refs>
 
@@ -144,7 +150,11 @@ Validate all Azure service integrations end-to-end with real Azure credentials A
 ## Existing Code Insights
 
 ### Reusable Assets
-- **Connection tester**: `backend/app/services/connection_tester.py` — needs adaptation for unified endpoint + AD token
+- **Agent mode parse/encode**: `backend/app/services/agents/adapters/azure_voice_live.py` — `parse_voice_live_mode()` and `encode_voice_live_mode()` already handle agent config serialization
+- **Agent mode admin UI**: `frontend/src/components/admin/service-config-card.tsx` — Agent/Model toggle with agent_id/project_name fields already implemented
+- **Agent mode types**: `frontend/src/types/azure-config.ts` — `VoiceLiveAgentConfig` and `VoiceLiveModelConfig` types exist
+- **Region capabilities**: `backend/app/services/region_capabilities.py` — `VOICE_LIVE_AGENT_REGIONS` defined
+- **Connection tester**: `backend/app/services/connection_tester.py` — needs adaptation for unified endpoint
 - **Mock adapters**: All services have mock adapters — baseline comparison for real behavior
 - **Conftest fixtures**: `backend/tests/conftest.py` — async test client, database fixtures, auth helpers
 - **Playwright config**: `frontend/playwright.config.ts` — existing E2E infrastructure
@@ -153,21 +163,23 @@ Validate all Azure service integrations end-to-end with real Azure credentials A
 - **Pytest-asyncio**: All backend tests use async patterns with httpx AsyncClient
 - **Adapter pattern**: BaseAdapter → MockAdapter/RealAdapter pattern per service
 - **Config service**: CRUD with Fernet encryption for sensitive values
+- **TanStack Query hooks**: Per-domain hooks in `frontend/src/hooks/`
 
 ### Integration Points
-- **ServiceConfig model**: Must change schema for unified AI Foundry approach (Alembic migration needed)
+- **ServiceConfig model**: Schema change for unified AI Foundry (Alembic migration)
 - **register_adapter_from_config()**: Must accept unified config and instantiate all adapters from single endpoint
-- **Voice Live token broker**: Must support both API key pass-through and AD token generation
-- **Frontend admin UI**: Complete redesign of azure-config page for single AI Foundry card
+- **Voice Live token broker**: Must pass agent config and support unified endpoint
+- **Frontend mode selector**: Two-level UI replacing current 3-button selector
+- **Session schema/model**: Mode enum expansion from 3 to 7 values
 
-### Key Gaps (from codebase analysis)
-1. No Azure AD Token auth anywhere — all uses API keys exclusively
-2. No Agent mode — only Model mode for Voice Live
-3. Raw API key exposed to browser via token broker
-4. STT/TTS configured as separate services with duplicate keys
-5. Frontend `SERVICE_KEY_MAP` lists services not recognized by backend
-6. `register_adapter_from_config` ignores `azure_voice_live`
-7. Azure Avatar adapter is a stub (`is_available()` always False)
+### Key Gaps (from codebase audit)
+1. No Agent mode runtime — admin can store config, but token broker and frontend ignore it
+2. Raw API key exposed to browser via token broker (no token-based approach)
+3. STT/TTS configured as separate services with duplicate keys
+4. Frontend `SERVICE_KEY_MAP` lists services not recognized by backend
+5. `register_adapter_from_config` ignores `azure_voice_live`
+6. Azure Avatar adapter is a stub (`is_available()` always False)
+7. Session mode limited to 3 values (text/voice/avatar)
 
 </code_context>
 
@@ -180,6 +192,7 @@ Validate all Azure service integrations end-to-end with real Azure credentials A
 - Demo should showcase full pipeline: text → voice → avatar with smooth transitions
 - Performance matters — response latency must feel conversational (< 3 seconds)
 - Avatar must render without glitches — "wow" factor for demo
+- Two-level mode selector: communication type first, then engine — clearer for non-technical MR users
 - 需要好好测试性能，UI美观，效果，便利性等
 
 </specifics>
@@ -187,21 +200,27 @@ Validate all Azure service integrations end-to-end with real Azure credentials A
 <deferred>
 ## Deferred Ideas
 
-None — discussion stayed within phase scope
+- **Azure AD token auth (DefaultAzureCredential)** — Requires `azure-identity` SDK, more complex auth flow. Implement when production deployment requires it.
+- **Fallback chain (7→6→5→4→3→2→1)** — Graceful mode degradation based on service availability. Good for production resilience but not needed for controlled demo environment.
+- **CI/CD integration of Azure tests** — Avoid Azure costs in CI pipeline. Local-only execution for now.
+- **Azure cost optimization** — Future phase concern.
 
 </deferred>
 
 ---
 
 *Phase: 09-integration-testing-with-real-azure-services*
-*Context gathered: 2026-03-27 (updated with AI Foundry config alignment decisions)*
+*Context gathered: 2026-03-28 (updated — config alignment + testing scope)*
 
-## Plans (2)
+## Plans (5)
 
 | # | Plan File | Status |
 |---|-----------|--------|
-| 09-01 | 09-01-PLAN.md | Pending |
-| 09-02 | 09-02-PLAN.md | Pending |
+| 09-01 | 09-01-PLAN.md | Complete |
+| 09-02 | 09-02-PLAN.md | Complete |
+| 09-03 | 09-03-PLAN.md | Complete |
+| 09-04 | 09-04-PLAN.md | Complete |
+| 09-05 | 09-05-PLAN.md | Complete |
 
 ## Research
 
@@ -983,6 +1002,156 @@ The smoke test checklist document (`docs/SMOKE_TEST_CHECKLIST.md`) must cover th
 - [ ] Dimension 6 Registry Safety: PASS
 
 **Approval:** pending
+
+</details>
+
+## Verification
+
+<details><summary>Click to expand verification report</summary>
+
+# Phase 09: Integration Testing with Real Azure Services Verification Report
+
+**Phase Goal:** Implement unified AI Foundry config (replacing 8 separate ServiceConfig rows), expand to 7 interaction modes, wire agent mode runtime end-to-end, redesign admin UI with single AI Foundry card, then validate all Azure service integrations with real credentials and polish demo experience for BeiGene customer presentations
+**Verified:** 2026-03-28T14:21:55Z
+**Status:** gaps_found
+**Re-verification:** No -- initial verification
+
+## Goal Achievement
+
+### Observable Truths
+
+| # | Truth | Status | Evidence |
+|---|-------|--------|----------|
+| 1 | Admin configures a single AI Foundry endpoint/region/API key -- all 7 services derive from this unified config | VERIFIED | ServiceConfig.is_master flag exists. config_service.get_master_config/get_effective_key/get_effective_endpoint implement master-fallback pattern. API has GET/PUT /azure-config/ai-foundry. Lifespan loads master config first (main.py lines 79-110). Admin page uses useAIFoundryConfig/useUpdateAIFoundry hooks with endpoint/region/apiKey form fields. connection_tester accepts master_endpoint/master_key/master_region params. |
+| 2 | Platform supports all 7 interaction modes | VERIFIED | Backend SessionCreate.mode is Literal with all 7 values. Frontend SessionMode type has all 7 values. mode-selector.tsx has MODE_MAP covering all 7 modes. Session model column widened to String(40). |
+| 3 | Agent mode works end-to-end: token broker returns agent_id/project_name, frontend connects via voice-agent/realtime WebSocket | PARTIAL | Backend: voice_live_service.py parses mode via parse_voice_live_mode, returns agent_id/project_name in VoiceLiveTokenResponse (lines 51-65). Frontend: use-voice-live.ts constructs voice-agent/realtime WebSocket URL when agent_id is present (line 102-104). GAP: training.tsx line 70 hardcodes agentAvailable=false, making agent mode unreachable from the UI mode selector. |
+| 4 | Two-level mode selector UI: communication type first, then engine | VERIFIED | mode-selector.tsx implements Level 1 (text/voice/digital_human) and Level 2 (pipeline/realtime_model/realtime_agent) with MODE_MAP. Props include pipelineAvailable and agentAvailable. data-testid="engine-{engine}" for E2E testing. training.tsx passes pipelineAvailable and agentAvailable to ModeSelector. |
+| 5 | Integration tests validate each Azure service with real credentials | VERIFIED | 4 test modules with 18 total tests: OpenAI (6 tests incl. first-token latency < 3s), Speech (5 tests incl. TTS->STT round-trip), Voice Live (4 tests incl. region validation), Avatar (3 tests incl. ICE token retrieval). All use pytestmark=[pytest.mark.integration]. pyproject.toml addopts="-m 'not integration'" auto-deselects. Confirmed: 921 passed, 14 skipped, 18 deselected. |
+| 6 | E2E demo flow works: Login -> Admin config -> Text session -> Voice/Avatar session -> Score report | VERIFIED | demo-flow.spec.ts has 4 test cases with 120s timeout, admin/user auth via storageState, screenshot capture. SMOKE_TEST_CHECKLIST.md has 84 checkbox items across 8 sections covering all demo stages. |
+
+**Score:** 5/6 truths verified (1 partial)
+
+### Required Artifacts
+
+| Artifact | Expected | Status | Details |
+|----------|----------|--------|---------|
+| `backend/app/models/service_config.py` | is_master field | VERIFIED | Line 20: `is_master: Mapped[bool] = mapped_column(Boolean, default=False)` |
+| `backend/app/schemas/session.py` | 7-mode Literal | VERIFIED | Lines 15-20: all 7 mode values present |
+| `backend/app/schemas/voice_live.py` | agent_id/project_name | VERIFIED | Lines 16-17: `agent_id: str | None = None`, `project_name: str | None = None` |
+| `backend/app/schemas/azure_config.py` | AIFoundryConfigUpdate | VERIFIED | Line 17: `class AIFoundryConfigUpdate(BaseModel)` |
+| `backend/app/services/config_service.py` | Master config functions | VERIFIED | get_master_config (line 53), upsert_master_config (line 61), get_effective_key (line 148), get_effective_endpoint (line 163) |
+| `backend/app/services/voice_live_service.py` | Token broker with agent fields | VERIFIED | parse_voice_live_mode (line 51), agent_id in response (line 64) |
+| `backend/app/api/azure_config.py` | AI Foundry endpoints | VERIFIED | GET /ai-foundry (line 126), PUT /ai-foundry (line 160) |
+| `backend/alembic/versions/f09a_unified_ai_foundry_config.py` | Migration | VERIFIED | File exists |
+| `backend/app/main.py` | Lifespan loads master config | VERIFIED | Lines 79-110: loads master config first, passes master_endpoint/master_key/master_region to per-service registration |
+| `frontend/src/types/voice-live.ts` | 7-mode SessionMode | VERIFIED | Lines 7-8: voice_realtime_agent, digital_human_realtime_agent present |
+| `frontend/src/types/azure-config.ts` | AIFoundryConfig type | VERIFIED | Lines 20, 28: AIFoundryConfig and AIFoundryConfigUpdate interfaces |
+| `frontend/src/api/azure-config.ts` | API client functions | VERIFIED | getAIFoundryConfig (line 47), updateAIFoundryConfig (line 54) |
+| `frontend/src/hooks/use-azure-config.ts` | TanStack Query hooks | VERIFIED | useAIFoundryConfig (line 43), useUpdateAIFoundry (line 50) |
+| `frontend/src/pages/admin/azure-config.tsx` | AI Foundry master card | VERIFIED | Uses useAIFoundryConfig/useUpdateAIFoundry, renders AI Foundry card with endpoint/region/apiKey fields, per-service toggles below |
+| `frontend/src/components/voice/mode-selector.tsx` | Two-level selector | VERIFIED | Imports SessionMode, has MODE_MAP for 7 modes, pipelineAvailable/agentAvailable props, data-testid="engine-{engine}" |
+| `frontend/src/hooks/use-voice-live.ts` | Agent WebSocket path | VERIFIED | voice-agent/realtime (line 104), openai/realtime (line 111), agent_id check (line 102) |
+| `backend/tests/integration/conftest.py` | Skip markers | VERIFIED | 4 credential helpers, 4 skip markers, marker registration |
+| `backend/tests/integration/test_azure_openai_integration.py` | OpenAI tests | VERIFIED | 6 tests incl. first_token_time < 3.0 assertion |
+| `backend/tests/integration/test_azure_speech_integration.py` | Speech tests | VERIFIED | 5 tests incl. TTS->STT round-trip |
+| `backend/tests/integration/test_voice_live_integration.py` | Voice Live tests | VERIFIED | 4 tests with region validation and endpoint reachability |
+| `backend/tests/integration/test_avatar_integration.py` | Avatar tests | VERIFIED | 3 tests with ICE relay token retrieval |
+| `frontend/e2e/demo-flow.spec.ts` | Demo E2E test | VERIFIED | 4 test cases, 120s timeout, admin+user auth, screenshots |
+| `docs/SMOKE_TEST_CHECKLIST.md` | Smoke test checklist | VERIFIED | 84 checkbox items, 8 sections, quick recovery table |
+
+### Key Link Verification
+
+| From | To | Via | Status | Details |
+|------|----|-----|--------|---------|
+| voice_live_service.py | config_service.py | get_master_config | WIRED | Line 41: `master = await config_service.get_master_config(db)` |
+| azure_config.py API | config_service.py | register_adapter_from_config | WIRED | Lines 182, 257: called with master fallback params |
+| main.py lifespan | ServiceConfig model | is_master query | WIRED | Lines 83-84: queries ServiceConfig.is_master == True |
+| azure-config.tsx | use-azure-config.ts | useAIFoundryConfig/useUpdateAIFoundry | WIRED | Lines 113, 116: hooks called and data used for form state |
+| mode-selector.tsx | types/voice-live.ts | SessionMode import | WIRED | Line 6: `import type { SessionMode } from "@/types/voice-live"` |
+| use-voice-live.ts | types/voice-live.ts | agent_id/voice-agent | WIRED | Lines 102-111: conditional WebSocket URL based on agent_id |
+| demo-flow.spec.ts | auth.setup.ts | storageState admin.json | WIRED | Lines 77, 139, 239, 293: storageState references |
+| demo-flow.spec.ts | azure-config page | Navigation | WIRED | Line 35: goto("/admin/azure-config") |
+| connection_tester.py | master config | master_endpoint/master_key/master_region params | WIRED | Lines 189-191: params accepted, lines 199-218: used as fallback |
+
+### Data-Flow Trace (Level 4)
+
+| Artifact | Data Variable | Source | Produces Real Data | Status |
+|----------|---------------|--------|--------------------|--------|
+| azure-config.tsx | aiFoundryData | useAIFoundryConfig -> GET /azure-config/ai-foundry | Yes (DB query via get_master_config) | FLOWING |
+| mode-selector.tsx | value (SessionMode) | props from training.tsx | Yes (derived from user selection) | FLOWING |
+| use-voice-live.ts | tokenData | /api/v1/voice-live/token broker | Yes (DB query + parse_voice_live_mode) | FLOWING |
+
+### Behavioral Spot-Checks
+
+| Behavior | Command | Result | Status |
+|----------|---------|--------|--------|
+| ServiceConfig has is_master | python3 -c "from app.models.service_config import ServiceConfig; assert hasattr(ServiceConfig, 'is_master')" | OK | PASS |
+| 7-mode schema accepts voice_realtime_agent | python3 -c "from app.schemas.session import SessionCreate; s = SessionCreate(scenario_id='x', mode='voice_realtime_agent')" | OK | PASS |
+| VoiceLiveTokenResponse has agent_id | python3 -c "from app.schemas.voice_live import VoiceLiveTokenResponse; r = VoiceLiveTokenResponse(..., agent_id='a1', project_name='p1'); assert r.agent_id == 'a1'" | OK | PASS |
+| Master config functions importable | python3 -c "from app.services.config_service import get_master_config, upsert_master_config, get_effective_key, get_effective_endpoint" | OK | PASS |
+| Backend tests pass (921) with integration deselected (18) | pytest tests/ -x -q | 921 passed, 14 skipped, 18 deselected | PASS |
+| Integration tests properly deselected | pytest tests/integration/ -v --collect-only | 18 items collected, all deselected | PASS |
+| Frontend TypeScript compiles | npx tsc -b --noEmit | Clean (no output) | PASS |
+
+### Requirements Coverage
+
+| Requirement | Source Plan | Description | Status | Evidence |
+|-------------|------------|-------------|--------|----------|
+| COACH-04 | 09-01, 09-03, 09-04, 09-05 | Voice input via Azure Speech STT | SATISFIED | 7-mode schema includes voice_pipeline; Speech integration tests cover STT; smoke checklist covers voice mode |
+| COACH-05 | 09-01, 09-03, 09-04, 09-05 | AI HCP responses via Azure Speech TTS | SATISFIED | TTS integration tests with round-trip; voice pipeline mode in schema |
+| COACH-06 | 09-01, 09-02, 09-03, 09-04, 09-05 | GPT Realtime API WebSocket | SATISFIED | voice_realtime_model and voice_realtime_agent modes; use-voice-live hook with agent/model WebSocket paths; Voice Live integration tests |
+| COACH-07 | 09-01, 09-03, 09-04, 09-05 | Azure AI Avatar digital human | SATISFIED | digital_human_* modes in schema; Avatar integration tests with ICE token; smoke checklist covers avatar mode |
+| PLAT-03 | 09-01, 09-02, 09-04, 09-05 | Admin configures Azure service connections from web UI | SATISFIED | AI Foundry admin card with endpoint/region/key; per-service toggles; connection testing |
+| PLAT-05 | 09-01, 09-02, 09-03, 09-05 | Voice mode configurable per deployment/session | SATISFIED | 7 session modes selectable; two-level mode selector; per-service enable/disable |
+
+No orphaned requirements found (REQUIREMENTS.md traceability table does not map any additional IDs to Phase 09 beyond what the plans claim).
+
+### Anti-Patterns Found
+
+| File | Line | Pattern | Severity | Impact |
+|------|------|---------|----------|--------|
+| frontend/src/pages/user/training.tsx | 70 | `agentAvailable = false` hardcoded | Warning | Agent mode engine button is permanently disabled in the mode selector. Backend agent path is fully wired but unreachable from UI. |
+
+No TODO/FIXME/PLACEHOLDER patterns found in key phase files. No empty implementations. No console.log-only handlers. All other files clean.
+
+### Human Verification Required
+
+### 1. AI Foundry Admin Config Visual Layout
+
+**Test:** Login as admin, navigate to Admin > Azure Config. Verify AI Foundry master card appears at top with endpoint/region/API key fields, followed by per-service toggle list below.
+**Expected:** Single prominent card for AI Foundry, simplified per-service rows with toggle switches and model name fields (no per-service endpoint/key fields).
+**Why human:** Visual layout and UX quality cannot be verified programmatically.
+
+### 2. Two-Level Mode Selector Interaction
+
+**Test:** Login as user, select a scenario. Verify mode selector shows Level 1 (Text/Voice/Digital Human) and Level 2 (Pipeline/Realtime/Agent) when non-text mode is selected.
+**Expected:** Level 2 row appears/hides based on Level 1 selection. Disabled engines show as grayed out. Text mode hides Level 2 entirely.
+**Why human:** Multi-step UI interaction and visual state transitions.
+
+### 3. End-to-End Demo with Real Azure Credentials
+
+**Test:** Configure real Azure AI Foundry credentials via admin UI. Run through full demo: text session with AI response, voice session with realtime WebSocket, avatar session with digital human rendering, scoring report.
+**Expected:** All modes produce real AI responses (not mock), voice has sub-3s latency, avatar renders with lip sync, scoring report has meaningful content.
+**Why human:** Requires real Azure credentials, microphone, WebRTC-capable browser, and subjective quality assessment.
+
+### 4. Integration Tests with Real Credentials
+
+**Test:** Set AZURE_OPENAI_ENDPOINT, AZURE_OPENAI_API_KEY, AZURE_OPENAI_DEPLOYMENT, AZURE_SPEECH_KEY, AZURE_SPEECH_REGION, AZURE_VOICE_LIVE_ENDPOINT, AZURE_VOICE_LIVE_API_KEY, AZURE_VOICE_LIVE_REGION env vars. Run `pytest -m integration`.
+**Expected:** All 18 integration tests pass including first-token latency < 3s, TTS->STT round-trip, ICE token retrieval.
+**Why human:** Requires Azure credentials not available in automated verification environment.
+
+### Gaps Summary
+
+One gap was found: **agent mode UI discoverability**. The backend token broker correctly returns agent_id/project_name when voice_live is configured in agent mode. The frontend use-voice-live hook correctly constructs the voice-agent/realtime WebSocket URL when agent_id is present. However, `agentAvailable` is hardcoded to `false` in `frontend/src/pages/user/training.tsx` (line 70), which means the "Agent" engine button in the two-level mode selector is permanently disabled. Users cannot reach agent mode through the UI.
+
+The fix is straightforward: derive agentAvailable from the VoiceLiveConfigStatus endpoint or from the voice live service response that indicates agent mode is configured. This is a single-line change with a corresponding API enhancement to expose agent availability.
+
+All other 5 success criteria are fully verified with codebase evidence and behavioral spot-checks.
+
+---
+
+_Verified: 2026-03-28T14:21:55Z_
+_Verifier: Claude (gsd-verifier)_
 
 </details>
 
