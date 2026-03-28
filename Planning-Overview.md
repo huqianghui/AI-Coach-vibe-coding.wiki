@@ -1,7 +1,7 @@
 # Project Overview
 
 > Auto-generated from [`.planning/PROJECT.md`](../blob/main/.planning/PROJECT.md)  
-> Last synced: 2026-03-28
+> Last synced: 2026-03-27
 
 # AI Coach Platform — BeiGene
 
