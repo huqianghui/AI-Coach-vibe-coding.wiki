@@ -1,7 +1,7 @@
 # Project Roadmap
 
 > Auto-generated from [`.planning/ROADMAP.md`](../blob/main/.planning/ROADMAP.md)  
-> Last synced: 2026-03-28
+> Last synced: 2026-03-29
 
 # Roadmap: AI Coach Platform (BeiGene)
 
@@ -26,6 +26,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 07: Azure Service Integration** - Admin Azure config persistence, real connection testing, dynamic provider switching (mock → Azure OpenAI/Speech/Avatar) (completed 2026-03-27)
 - [x] **Phase 08: Voice & Avatar Demo Integration** - Integrate Azure Voice Live Agent with Avatar into the AI Coach platform for real-time voice coaching with digital HCP avatar (completed 2026-03-28)
 - [ ] **Phase 09: Integration Testing with Real Azure Services** - Unified AI Foundry config, 7 interaction modes, agent mode runtime, integration tests, E2E demo validation
+- [x] **Phase 10: UI Polish & Professional Unification** - Comprehensive UI overhaul for professional appearance, unified design language, polished visuals for BeiGene customer demo (completed 2026-03-29)
 
 ## Phase Details
 
@@ -195,7 +196,7 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 01 -> 01.1 -> 02 -> 03 -> 04 -> 05 -> 06 -> 07 -> 08 -> 09
+Phases execute in numeric order: 01 -> 01.1 -> 02 -> 03 -> 04 -> 05 -> 06 -> 07 -> 08 -> 09 -> 10
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -209,6 +210,7 @@ Phases execute in numeric order: 01 -> 01.1 -> 02 -> 03 -> 04 -> 05 -> 06 -> 07 
 | 07. Azure Service Integration | 4/4 | Complete    | 2026-03-27 |
 | 08. Voice & Avatar Demo Integration | 5/4 | Complete   | 2026-03-28 |
 | 09. Integration Testing with Real Azure Services | 1/5 | In Progress|  |
+| 10. UI Polish & Professional Unification | 6/6 | Complete    | 2026-03-29 |
 
 ### Phase 07: [Azure Service Integration](Planning-Phase-07)
 
@@ -274,4 +276,19 @@ Plans:
 - [ ] 09-05-PLAN.md -- Playwright E2E demo-flow test, pre-demo smoke test checklist
 
 **UI hint**: yes
+
+### Phase 10: [UI Polish & Professional Unification](Planning-Phase-10)
+
+**Goal:** Comprehensive UI overhaul for professional appearance and consistency across all pages — unified design language, accent color theme picker, page transitions, navigation polish, Figma-audited spacing/typography, and demo-ready seed data for BeiGene customer presentations
+**Requirements**: UI-01, UI-02, UI-03, UI-04, UI-05, UI-06, UI-07
+**Depends on:** Phase 09
+**Plans:** 6/6 plans complete
+
+Plans:
+- [x] 10-01-PLAN.md -- Theme system foundation: 5 accent color CSS themes, theme store, flash prevention, splash screen, page transition keyframes
+- [x] 10-02-PLAN.md -- Navigation polish: ThemePicker, Breadcrumb, PageTransition components, grouped admin sidebar, active nav states, layout dark mode
+- [x] 10-03-PLAN.md -- Shared component audit: design token consistency, icon sizing, Badge success variant, Sonner theming, 404 page
+- [x] 10-04-PLAN.md -- User page audit: login, dashboard, training, session history, scoring, reports, training sessions vs Figma specs
+- [x] 10-05-PLAN.md -- Admin page audit: dashboard, users, HCP profiles, scenarios, rubrics, materials, reports, azure config, settings vs Figma specs
+- [x] 10-06-PLAN.md -- Demo seed data polish: BeiGene products, bilingual HCPs, final build verification
 
