@@ -23,14 +23,14 @@ Welcome to the AI Coach Platform wiki. This is the central knowledge base for ar
 |--------|-------|
 | API Routers | 13 |
 | ORM Models | 10 |
-| Backend Tests | 74 |
+| Backend Tests | 77 |
 | Pages | 40 |
 | Shared Components | 32 |
 | E2E Tests | 31 |
 | Specifications | 1 |
 | Plans | 1 |
-| GSD Phases | 11 |
-| GSD Plans | 59 |
+| GSD Phases | 12 |
+| GSD Plans | 62 |
 | GSD Requirements | 52 |
 <!-- STATS_END -->
 
