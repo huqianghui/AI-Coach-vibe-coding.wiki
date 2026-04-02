@@ -29,7 +29,7 @@ Welcome to the AI Coach Platform wiki. This is the central knowledge base for ar
 | E2E Tests | 31 |
 | Specifications | 1 |
 | Plans | 1 |
-| GSD Phases | 12 |
+| GSD Phases | 13 |
 | GSD Plans | 62 |
 | GSD Requirements | 52 |
 <!-- STATS_END -->
