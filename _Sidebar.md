@@ -26,7 +26,6 @@
   - [Phase 09: Integration Testing With Real Azure Services](Planning-Phase-09)
   - [Phase 10: Ui Polish Professional Unification](Planning-Phase-10)
   - [Phase 11: Hcp Profile Agent Integration Auto Create Ai Foundry Agent When Adding Hcp Profiles](Planning-Phase-11)
-  - [Phase 12: Voice Realtime Api Agent](Planning-Phase-12)
 <!-- PLANNING_END -->
 
 ---

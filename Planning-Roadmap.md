@@ -317,13 +317,3 @@ Plans:
 
 **UI hint**: yes
 
-### Phase 12: [voice realtime api & agent模式联调](Planning-Phase-12)
-
-**Goal:** [To be planned]
-**Requirements**: TBD
-**Depends on:** Phase 11
-**Plans:** 0 plans
-
-Plans:
-- [ ] TBD (run /gsd:plan-phase 12 to break down)
-
