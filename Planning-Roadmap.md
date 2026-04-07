@@ -1,7 +1,7 @@
 # Project Roadmap
 
 > Auto-generated from [`.planning/ROADMAP.md`](../blob/main/.planning/ROADMAP.md)  
-> Last synced: 2026-04-02
+> Last synced: 2026-04-07
 
 # Roadmap: AI Coach Platform (BeiGene)
 
@@ -28,6 +28,10 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 09: Integration Testing with Real Azure Services** - Unified AI Foundry config, 7 interaction modes, agent mode runtime, integration tests, E2E demo validation (completed 2026-03-29)
 - [x] **Phase 10: UI Polish & Professional Unification** - Comprehensive UI overhaul for professional appearance, unified design language, polished visuals for BeiGene customer demo (completed 2026-03-29)
 - [x] **Phase 11: HCP Profile Agent Integration** - Auto-create AI Foundry agent when adding HCP profiles, bidirectional sync, table UI redesign (completed 2026-03-31)
+- [x] **Phase 12: Voice Realtime API & Agent Mode Integration** - Per-HCP digital persona (voice/avatar/conversation config), auto-mode selection, fallback chain, tabbed HCP editor (completed 2026-04-02)
+- [ ] **Phase 13: Voice Live Instance & Agent Voice Management** - Create/manage Voice Live instances, bind to HCP Agents, enable Voice mode, configure speech/avatar — matching AI Foundry portal workflow
+- [ ] **Phase 14: HCP Agent Refactor** - VL Instance read-only reference in HCP editor, VL Management rewrite with rich CRUD, Knowledge/Tools placeholder tabs
+- [ ] **Phase 15: HCP Editor Agent Config Center** - 重构 HCP 编辑器为 Agent 配置中心：移除空 Knowledge/Tools tab，Voice & Avatar tab 升级为 Model Deployment + Instructions + Playground 预览布局，对齐 Azure AI Foundry Agent 编辑体验
 
 ## Phase Details
 
@@ -197,7 +201,7 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 01 -> 01.1 -> 02 -> 03 -> 04 -> 05 -> 06 -> 07 -> 08 -> 09 -> 10 -> 11
+Phases execute in numeric order: 01 -> 01.1 -> 02 -> 03 -> 04 -> 05 -> 06 -> 07 -> 08 -> 09 -> 10 -> 11 -> 12 -> 13 -> 14 -> 15
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -213,6 +217,10 @@ Phases execute in numeric order: 01 -> 01.1 -> 02 -> 03 -> 04 -> 05 -> 06 -> 07 
 | 09. Integration Testing with Real Azure Services | 5/5 | Complete    | 2026-03-29 |
 | 10. UI Polish & Professional Unification | 6/6 | Complete    | 2026-03-29 |
 | 11. HCP Profile Agent Integration | 3/3 | Complete    | 2026-03-31 |
+| 12. Voice Realtime API & Agent Mode Integration | 4/4 | Complete    | 2026-04-02 |
+| 13. Voice Live Instance & Agent Voice Management | 1/3 | In Progress|  |
+| 14. HCP Agent Refactor | 3/4 | In Progress|  |
+| 15. HCP Editor Agent Config Center | 0/3 | Not Started |  |
 
 ### Phase 07: [Azure Service Integration](Planning-Phase-07)
 
@@ -314,6 +322,88 @@ Plans:
 - [x] 11-01-PLAN.md -- Backend foundation: HcpProfile agent columns, Alembic migration, agent_sync_service (AI Foundry REST API wrapper), schema updates
 - [x] 11-02-PLAN.md -- Backend wiring: HCP CRUD sync hooks, retry-sync endpoint, token broker HCP agent_id sourcing, integration tests
 - [x] 11-03-PLAN.md -- Frontend: TypeScript types, API client, hooks, i18n keys, HcpTable component, HCP profiles page rewrite (table layout)
+
+**UI hint**: yes
+
+### Phase 12: [Voice Realtime API & Agent Mode Integration](Planning-Phase-12)
+
+**Goal:** Each HCP profile becomes a complete "digital persona" with per-HCP voice, avatar, and conversation parameters. The token broker returns all settings in one response. MRs get automatic mode selection (Digital Human Realtime Agent as default) with graceful fallback to voice-only or text. Admin configures HCP digital personas via a tabbed editor.
+**Requirements**: VOICE-12-01, VOICE-12-02, VOICE-12-03, VOICE-12-04, VOICE-12-05, VOICE-12-06
+**Depends on:** Phase 11
+**Plans:** 4/4 plans complete
+
+**Success Criteria** (what must be TRUE):
+  1. Admin can configure per-HCP voice settings (voice name, temperature), avatar settings (character, style), and conversation parameters (turn detection, noise suppression, echo cancellation) via tabbed HCP editor
+  2. Token broker returns all per-HCP voice/avatar settings when hcp_profile_id is provided, falls back to global defaults when not
+  3. New HCPs get smart defaults (voice "Ava", avatar "Lori-casual", temp 0.9, Server VAD) without manual configuration
+  4. MR does NOT see a mode picker -- system auto-selects best mode based on HCP config and service availability
+  5. Fallback chain works: Digital Human Realtime Agent -> Voice-only Realtime -> Text, with toast notification and persistent mode status indicator
+  6. HCP table shows Voice & Avatar column with badge pair showing per-HCP configuration
+  7. Agent instructions support admin override via Agent tab (D-02)
+  8. All new UI text externalized to i18n in both en-US and zh-CN
+
+Plans:
+- [x] 12-01-PLAN.md -- Backend foundation: Alembic migration (13 voice/avatar columns), ORM model, Pydantic schemas, token broker per-HCP wiring, API endpoint extension
+- [x] 12-02-PLAN.md -- Frontend admin: TypeScript types, API client, i18n keys, VoiceAvatarTab, AgentTab, HCP editor tabbed rewrite, HCP table Voice+Avatar column
+- [x] 12-03-PLAN.md -- Frontend voice session: ModeStatusIndicator, auto-mode resolution, fallback chain, per-HCP token wiring, useVoiceLive per-HCP config
+- [x] 12-04-PLAN.md -- Backend tests, seed data with per-HCP digital persona configurations, full build verification
+
+**UI hint**: yes
+
+### Phase 13: [Voice Live Instance & Agent Voice Management](Planning-Phase-13)
+
+**Goal:** Admin can create/manage Voice Live instances (select generative AI model from GPT-4o/4.1/5 tiers), bind Voice Live to HCP Agents, enable Voice mode on agents, and configure speech input/output/avatar parameters — matching AI Foundry portal's Voice Live workflow end-to-end via Azure AI Projects SDK. The platform automates the full chain: HCP Profile → Agent → Voice Live instance → Voice mode → Speech/Avatar config.
+**Requirements**: VOICE-13-01, VOICE-13-02, VOICE-13-03, VOICE-13-04, VOICE-13-05
+**Depends on:** Phase 12
+**Plans:** 1/3 plans executed
+
+Plans:
+- [ ] 13-01-PLAN.md -- Backend foundation: Alembic migration (voice_live_model), ORM/schema extension, VOICE_LIVE_MODELS constant, token broker per-HCP model, GET /models endpoint, tests
+- [x] 13-02-PLAN.md -- Frontend types, VoiceLiveModelSelect component, VoiceAvatarTab model select, HCP editor schema, HCP table model badge, i18n keys
+- [ ] 13-03-PLAN.md -- VoiceLiveChainCard, Voice Live Management page, route + sidebar nav, batch re-sync, build verification
+
+### Phase 14: [HCP Agent Refactor — VL Instance Read-Only Reference + Knowledge/Tools Config](Planning-Phase-14)
+
+**Goal:** 重构 HCP 编辑器对齐 AI Foundry Agent 页面设计。Voice Live 配置从 HCP 编辑器移至只读引用（来自 VL Instance），HCP 编辑器新增 Knowledge（课程/产品知识库）和 Tools（Function Call）配置区域。VL Management 页成为语音/数字人配置的唯一编辑入口，HCP 编辑器聚焦 Agent 属性（Instructions/Prompt、Knowledge、Tools）。
+**Requirements**: HCP-14-01, HCP-14-02, HCP-14-03, HCP-14-04, HCP-14-05, HCP-14-06
+**Depends on:** Phase 13
+**Plans:** 3/4 plans executed
+
+**Success Criteria** (what must be TRUE):
+  1. HCP Voice Tab 改为只读预览 + VL Instance 下拉选择器（不可在 HCP 中编辑 VL 配置）
+  2. HCP 编辑器新增 Knowledge 区域（添加/移除知识库，对齐 AI Foundry Knowledge section）
+  3. HCP 编辑器新增 Tools 区域（Function Call 配置，对齐 AI Foundry Tools section）
+  4. Avatar 缩略图使用真人面部插画替代字母圆圈
+  5. VL Management 页完善为 VL Instance CRUD + 在线测试 + HCP 分配
+  6. 前后端测试覆盖 + i18n（en-US + zh-CN）
+
+**UI hint**: yes
+
+Plans:
+- [x] 14-01-PLAN.md -- Backend unassign endpoint, frontend API/hook extension, i18n keys for Phase 14
+- [x] 14-02-PLAN.md -- VL Management page rewrite with rich CRUD dialog (VlInstanceDialog), enhanced instance card
+- [x] 14-03-PLAN.md -- HCP Voice Tab simplification (read-only preview + instance selector), Knowledge/Tools placeholder tabs
+- [ ] 14-04-PLAN.md -- Backend + frontend tests, build verification, human visual checkpoint
+
+### Phase 15: [HCP Editor Agent Config Center](Planning-Phase-15)
+
+**Goal:** 重构 HCP 编辑器为 Agent 配置中心，对齐 Azure AI Foundry Agent 编辑体验。移除空 Knowledge/Tools tab，Voice & Avatar tab 升级为完整 Agent 配置布局：Model Deployment 选择器、Voice Mode 开关+VL Instance 关联、Instructions 自动生成+可编辑覆盖、右侧 Playground 预览面板（数字人/音波球+Start 测试）。
+**Requirements**: HCP-15-01, HCP-15-02, HCP-15-03, HCP-15-04, HCP-15-05
+**Depends on:** Phase 14
+**Plans:** 3 plans
+
+Plans:
+- [ ] 15-01-PLAN.md -- Backend preview-instructions endpoint, to_prompt_dict fix, i18n keys, left panel components (AgentConfigLeftPanel + InstructionsSection)
+- [ ] 15-02-PLAN.md -- PlaygroundPreviewPanel component, VoiceAvatarTab rewrite (2-panel grid), hcp-profile-editor tab cleanup (remove Knowledge/Tools)
+- [ ] 15-03-PLAN.md -- Backend tests, full build verification, visual checkpoint for Agent Config Center layout
+
+
+**Success Criteria** (what must be TRUE):
+  1. HCP 编辑器只有 Profile 和 Voice & Avatar 两个 tab（Knowledge/Tools 空 tab 已移除）
+  2. Voice & Avatar tab 左侧包含 Model Deployment 选择器、Voice Mode 开关+VL Instance 选择、Instructions 区域（自动生成+可编辑 override）
+  3. Voice & Avatar tab 右侧为 Playground 预览面板，根据 avatar 配置显示数字人形象或音波球，含 Start 测试按钮
+  4. Instructions 区域可通过魔法棒按钮调用 build_agent_instructions 重新生成
+  5. 前后端测试覆盖 + i18n（en-US + zh-CN）+ TypeScript 编译通过
 
 **UI hint**: yes
 
