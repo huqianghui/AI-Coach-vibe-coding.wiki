@@ -30,6 +30,7 @@
   - [Phase 13: Voice Live Instance Agent Voice Management](Planning-Phase-13)
   - [Phase 14: Hcp Agent Refactor Vl Instance Read Only Reference Knowledge Tools Config](Planning-Phase-14)
   - [Phase 15: Hcp Editor Agent Config Center](Planning-Phase-15)
+  - [Phase 16: Voice Live Refactor Modularize Agent Mode Sync](Planning-Phase-16)
 <!-- PLANNING_END -->
 
 ---
