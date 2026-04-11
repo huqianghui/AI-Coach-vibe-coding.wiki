@@ -187,7 +187,7 @@
 | 19-05 | 19-05-PLAN.md | Complete |
 | 19-06 | 19-06-PLAN.md | Complete |
 | 19-07 | 19-07-PLAN.md | Complete |
-| 19-08 | 19-08-PLAN.md | Pending |
+| 19-08 | 19-08-PLAN.md | Complete |
 
 ## Research
 
