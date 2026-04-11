@@ -33,6 +33,7 @@
   - [Phase 16: Voice Live Refactor Modularize Agent Mode Sync](Planning-Phase-16)
   - [Phase 17: Agent Knowledge Base Foundry Iq](Planning-Phase-17)
   - [Phase 18: Material Download Preview](Planning-Phase-18)
+  - [Phase 19: Ai Coach Skill Module Skill Lifecycle Management Material To](Planning-Phase-19)
 <!-- PLANNING_END -->
 
 ---
