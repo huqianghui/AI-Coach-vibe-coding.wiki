@@ -31,8 +31,8 @@ Welcome to the AI Coach Platform wiki. This is the central knowledge base for ar
 0 |
 | Plans | 0
 0 |
-| GSD Phases | 18 |
-| GSD Plans | 83 |
+| GSD Phases | 19 |
+| GSD Plans | 86 |
 | GSD Requirements | 52 |
 <!-- STATS_END -->
 
