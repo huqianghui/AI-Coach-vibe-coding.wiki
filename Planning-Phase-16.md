@@ -1,7 +1,7 @@
 # Phase 16: Voice Live Refactor Modularize Agent Mode Sync
 
 > Auto-generated from [`.planning/phases/16-voice-live-refactor-modularize-agent-mode-sync`](../blob/main/.planning/phases/16-voice-live-refactor-modularize-agent-mode-sync)  
-> Last synced: 2026-04-13
+> Last synced: 2026-04-23
 
 ## Context & Decisions
 
@@ -58,8 +58,8 @@
 
 | # | Plan File | Status |
 |---|-----------|--------|
-| 16-01 | 16-01-PLAN.md | Pending |
-| 16-02 | 16-02-PLAN.md | Pending |
-| 16-03 | 16-03-PLAN.md | Pending |
-| 16-04 | 16-04-PLAN.md | Pending |
+| 16-01 | 16-01-PLAN.md | Complete |
+| 16-02 | 16-02-PLAN.md | Complete |
+| 16-03 | 16-03-PLAN.md | Complete |
+| 16-04 | 16-04-PLAN.md | Complete |
 

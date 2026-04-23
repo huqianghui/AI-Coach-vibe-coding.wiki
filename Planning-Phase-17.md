@@ -1,7 +1,7 @@
 # Phase 17: Agent Knowledge Base Foundry Iq
 
 > Auto-generated from [`.planning/phases/17-agent-knowledge-base-foundry-iq`](../blob/main/.planning/phases/17-agent-knowledge-base-foundry-iq)  
-> Last synced: 2026-04-13
+> Last synced: 2026-04-23
 
 ## Context & Decisions
 
@@ -123,9 +123,9 @@ mcp_tool = MCPTool(
 
 | # | Plan File | Status |
 |---|-----------|--------|
-| 17-01 | 17-01-PLAN.md | Pending |
-| 17-02 | 17-02-PLAN.md | Pending |
-| 17-03 | 17-03-PLAN.md | Pending |
+| 17-01 | 17-01-PLAN.md | Complete |
+| 17-02 | 17-02-PLAN.md | Complete |
+| 17-03 | 17-03-PLAN.md | Complete |
 
 ## Research
 
