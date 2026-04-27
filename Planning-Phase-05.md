@@ -1,7 +1,7 @@
 # Phase 05: Training Material Management
 
 > Auto-generated from [`.planning/phases/05-training-material-management`](../blob/main/.planning/phases/05-training-material-management)  
-> Last synced: 2026-04-02
+> Last synced: 2026-04-27
 
 ## Context & Decisions
 
