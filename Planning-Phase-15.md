@@ -1,7 +1,7 @@
 # Phase 15: Hcp Editor Agent Config Center
 
 > Auto-generated from [`.planning/phases/15-hcp-editor-agent-config-center`](../blob/main/.planning/phases/15-hcp-editor-agent-config-center)  
-> Last synced: 2026-04-28
+> Last synced: 2026-05-06
 
 ## Context & Decisions
 
