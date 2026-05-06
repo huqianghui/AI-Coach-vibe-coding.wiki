@@ -26,6 +26,17 @@
   - [Phase 09: Integration Testing With Real Azure Services](Planning-Phase-09)
   - [Phase 10: Ui Polish Professional Unification](Planning-Phase-10)
   - [Phase 11: Hcp Profile Agent Integration Auto Create Ai Foundry Agent When Adding Hcp Profiles](Planning-Phase-11)
+  - [Phase 12: Voice Realtime Api Agent](Planning-Phase-12)
+  - [Phase 13: Voice Live Instance Agent Voice Management](Planning-Phase-13)
+  - [Phase 14: Hcp Agent Refactor Vl Instance Read Only Reference Knowledge Tools Config](Planning-Phase-14)
+  - [Phase 15: Hcp Editor Agent Config Center](Planning-Phase-15)
+  - [Phase 16: Voice Live Refactor Modularize Agent Mode Sync](Planning-Phase-16)
+  - [Phase 17: Agent Knowledge Base Foundry Iq](Planning-Phase-17)
+  - [Phase 18: Material Download Preview](Planning-Phase-18)
+  - [Phase 19: Ai Coach Skill Module Skill Lifecycle Management Material To](Planning-Phase-19)
+  - [Phase 20: Skill Dry Run Simulation Ai Skill](Planning-Phase-20)
+  - [Phase 21: Scoring Criteria Refactor](Planning-Phase-21)
+  - [Phase 22: Scenarios](Planning-Phase-22)
 <!-- PLANNING_END -->
 
 ---
