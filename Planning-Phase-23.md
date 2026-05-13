@@ -147,6 +147,17 @@ None — discussion stayed within phase scope
 *Phase: 23-complete-training-session-with-digital-human-full-implementa*
 *Context gathered: 2026-05-07*
 
+## Plans (6)
+
+| # | Plan File | Status |
+|---|-----------|--------|
+| 23-01 | 23-01-PLAN.md | Complete |
+| 23-02 | 23-02-PLAN.md | Complete |
+| 23-03 | 23-03-PLAN.md | Complete |
+| 23-04 | 23-04-PLAN.md | Complete |
+| 23-05 | 23-05-PLAN.md | Complete |
+| 23-06 | 23-06-PLAN.md | Complete |
+
 ## Research
 
 <details><summary>Click to expand research notes</summary>
