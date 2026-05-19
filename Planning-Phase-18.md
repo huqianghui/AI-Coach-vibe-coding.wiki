@@ -1,7 +1,7 @@
 # Phase 18: Material Download Preview
 
 > Auto-generated from [`.planning/phases/18-material-download-preview`](../blob/main/.planning/phases/18-material-download-preview)  
-> Last synced: 2026-05-17
+> Last synced: 2026-05-19
 
 ## Plans (3)
 
