@@ -1,7 +1,7 @@
 # Phase 22: Scenarios
 
 > Auto-generated from [`.planning/phases/22-scenarios`](../blob/main/.planning/phases/22-scenarios)  
-> Last synced: 2026-05-19
+> Last synced: 2026-05-20
 
 ## Context & Decisions
 
