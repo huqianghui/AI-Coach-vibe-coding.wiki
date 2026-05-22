@@ -1,7 +1,7 @@
 # Phase 25: Refactor User Training Pages Fix Data Display Scoring Logic 
 
 > Auto-generated from [`.planning/phases/25-refactor-user-training-pages-fix-data-display-scoring-logic-`](../blob/main/.planning/phases/25-refactor-user-training-pages-fix-data-display-scoring-logic-)  
-> Last synced: 2026-05-20
+> Last synced: 2026-05-22
 
 ## Plans (2)
 
