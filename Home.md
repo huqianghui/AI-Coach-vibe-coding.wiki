@@ -21,19 +21,19 @@ Welcome to the AI Coach Platform wiki. This is the central knowledge base for ar
 <!-- STATS_START -->
 | Metric | Count |
 |--------|-------|
-| API Routers | 20 |
-| ORM Models | 17 |
-| Backend Tests | 133 |
-| Pages | 58 |
+| API Routers | 21 |
+| ORM Models | 20 |
+| Backend Tests | 138 |
+| Pages | 62 |
 | Shared Components | 54 |
-| E2E Tests | 46 |
+| E2E Tests | 47 |
 | Specifications | 0
 0 |
 | Plans | 0
 0 |
-| GSD Phases | 28 |
-| GSD Plans | 131 |
-| GSD Requirements | 52 |
+| GSD Phases | 29 |
+| GSD Plans | 139 |
+| GSD Requirements | 58 |
 <!-- STATS_END -->
 
 ## Solution Overview
