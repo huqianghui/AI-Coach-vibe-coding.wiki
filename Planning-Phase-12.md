@@ -1,7 +1,7 @@
 # Phase 12: Voice Realtime Api Agent
 
 > Auto-generated from [`.planning/phases/12-voice-realtime-api-agent`](../blob/main/.planning/phases/12-voice-realtime-api-agent)  
-> Last synced: 2026-05-22
+> Last synced: 2026-07-09
 
 ## Context & Decisions
 
