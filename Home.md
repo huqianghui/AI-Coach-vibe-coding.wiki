@@ -21,9 +21,9 @@ Welcome to the AI Coach Platform wiki. This is the central knowledge base for ar
 <!-- STATS_START -->
 | Metric | Count |
 |--------|-------|
-| API Routers | 22 |
+| API Routers | 23 |
 | ORM Models | 21 |
-| Backend Tests | 139 |
+| Backend Tests | 140 |
 | Pages | 65 |
 | Shared Components | 54 |
 | E2E Tests | 47 |
