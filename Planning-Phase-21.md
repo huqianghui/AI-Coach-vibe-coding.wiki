@@ -1,7 +1,7 @@
 # Phase 21: Scoring Criteria Refactor
 
 > Auto-generated from [`.planning/phases/21-scoring-criteria-refactor`](../blob/main/.planning/phases/21-scoring-criteria-refactor)  
-> Last synced: 2026-07-09
+> Last synced: 2026-07-17
 
 ## Context & Decisions
 

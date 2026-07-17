@@ -1,7 +1,7 @@
 # Phase 13: Voice Live Instance Agent Voice Management
 
 > Auto-generated from [`.planning/phases/13-voice-live-instance-agent-voice-management`](../blob/main/.planning/phases/13-voice-live-instance-agent-voice-management)  
-> Last synced: 2026-07-09
+> Last synced: 2026-07-17
 
 ## Plans (3)
 
