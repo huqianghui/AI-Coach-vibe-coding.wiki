@@ -1,7 +1,7 @@
 # Phase 11: Hcp Profile Agent Integration Auto Create Ai Foundry Agent When Adding Hcp Profiles
 
 > Auto-generated from [`.planning/phases/11-hcp-profile-agent-integration-auto-create-ai-foundry-agent-when-adding-hcp-profiles`](../blob/main/.planning/phases/11-hcp-profile-agent-integration-auto-create-ai-foundry-agent-when-adding-hcp-profiles)  
-> Last synced: 2026-04-02
+> Last synced: 2026-07-18
 
 ## Context & Decisions
 
