@@ -1,7 +1,7 @@
 # Project Overview
 
 > Auto-generated from [`.planning/PROJECT.md`](../blob/main/.planning/PROJECT.md)  
-> Last synced: 2026-04-02
+> Last synced: 2026-07-19
 
 # AI Coach Platform — BeiGene
 
@@ -104,4 +104,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-31 after Phase 11 completion — HCP Profile Agent Integration (auto-create AI Foundry agents on HCP CRUD, agent sync status badges, table UI, token broker per-HCP agent_id)*
+*Last updated: 2026-07-18 after Phase 28 completion — SOP Skill → AI Foundry Skill → HCP consumption (publish/archive/delete lifecycle syncs skills to Azure AI Foundry via Entra ID, HCP agent mounts skills at session time with Toolbox → MCP → download → local degradation chain, admin Settings tab with sync status/retry/portal link)*
