@@ -1,7 +1,7 @@
 # Project Overview
 
 > Auto-generated from [`.planning/PROJECT.md`](../blob/main/.planning/PROJECT.md)  
-> Last synced: 2026-04-02
+> Last synced: 2026-07-27
 
 # AI Coach Platform — BeiGene
 
@@ -104,4 +104,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-31 after Phase 11 completion — HCP Profile Agent Integration (auto-create AI Foundry agents on HCP CRUD, agent sync status badges, table UI, token broker per-HCP agent_id)*
+*Last updated: 2026-07-20 after Phase 30 completion — Scenario API D-10 VoiceLiveInstance propagation fix (scenario responses now nest hcp_profile.voice_live_instance instead of hardcoded flat avatar defaults, stray flat avatar_enabled removed from frontend HcpProfile type, voice/digital-human mode gating restored in training.tsx + scenario-group-run.tsx with new gating test matrix, verified 13/13 must-haves incl. real-browser avatar rendering check)*
