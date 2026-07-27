@@ -1,14 +1,13 @@
 # Research Summary
 
 > Auto-generated from [`.planning/research`](../blob/main/.planning/research)  
-> Last synced: 2026-07-27
+> Last synced: 2026-04-02
 
 **Detailed research:**
 - [ARCHITECTURE](../blob/main/.planning/research/ARCHITECTURE.md)
 - [FEATURES](../blob/main/.planning/research/FEATURES.md)
 - [PITFALLS](../blob/main/.planning/research/PITFALLS.md)
 - [STACK](../blob/main/.planning/research/STACK.md)
-- [prompt-optimizer-integration](../blob/main/.planning/research/prompt-optimizer-integration.md)
 
 # Research Summary: AI Coach Platform (BeiGene MR Training)
 
