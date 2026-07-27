@@ -1,7 +1,7 @@
 # Phase 14: Hcp Agent Refactor Vl Instance Read Only Reference Knowledge Tools Config
 
 > Auto-generated from [`.planning/phases/14-hcp-agent-refactor-vl-instance-read-only-reference-knowledge-tools-config`](../blob/main/.planning/phases/14-hcp-agent-refactor-vl-instance-read-only-reference-knowledge-tools-config)  
-> Last synced: 2026-07-20
+> Last synced: 2026-07-27
 
 ## Context & Decisions
 
