@@ -1,7 +1,7 @@
 # Project Overview
 
 > Auto-generated from [`.planning/PROJECT.md`](../blob/main/.planning/PROJECT.md)  
-> Last synced: 2026-07-20
+> Last synced: 2026-04-02
 
 # AI Coach Platform — BeiGene
 
@@ -104,4 +104,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-07-20 after Phase 29 completion — Voice Live GA migration (azure-ai-voicelive pinned 1.3.0b1 with explicit GA api-version 2026-07-15, hosted-agent-only connect path with classic asst_* branch and monkey-patch deleted, 14 inline HCP voice/avatar columns dropped in favor of mandatory VoiceLiveInstance, Agent Foundation Model catalog split from Voice Live model catalog, docs/voice-live-avatar unified to 17-file tree, backend/frontend coverage regression gates enforced)*
+*Last updated: 2026-03-31 after Phase 11 completion — HCP Profile Agent Integration (auto-create AI Foundry agents on HCP CRUD, agent sync status badges, table UI, token broker per-HCP agent_id)*
