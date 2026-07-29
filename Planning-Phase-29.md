@@ -1,7 +1,7 @@
 # Phase 29: Voice Live Api Refactor Adaptation Azure Ai Voicelive Sdk 1 
 
 > Auto-generated from [`.planning/phases/29-voice-live-api-refactor-adaptation-azure-ai-voicelive-sdk-1-`](../blob/main/.planning/phases/29-voice-live-api-refactor-adaptation-azure-ai-voicelive-sdk-1-)  
-> Last synced: 2026-07-27
+> Last synced: 2026-07-29
 
 ## Context & Decisions
 

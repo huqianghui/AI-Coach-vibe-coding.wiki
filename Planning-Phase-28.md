@@ -1,7 +1,7 @@
 # Phase 28: Sop Skill Ai Foundary Skill Hcp
 
 > Auto-generated from [`.planning/phases/28-sop-skill-ai-foundary-skill-hcp`](../blob/main/.planning/phases/28-sop-skill-ai-foundary-skill-hcp)  
-> Last synced: 2026-07-27
+> Last synced: 2026-07-29
 
 ## Context & Decisions
 
