@@ -1,7 +1,7 @@
 # Phase 08: Voice Avatar Demo Integration
 
 > Auto-generated from [`.planning/phases/08-voice-avatar-demo-integration`](../blob/main/.planning/phases/08-voice-avatar-demo-integration)  
-> Last synced: 2026-07-29
+> Last synced: 2026-04-02
 
 ## Context & Decisions
 
