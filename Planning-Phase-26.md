@@ -1,7 +1,7 @@
 # Phase 26: Scoring Architecture Llm Content Cu Voice
 
 > Auto-generated from [`.planning/phases/26-scoring-architecture-llm-content-cu-voice`](../blob/main/.planning/phases/26-scoring-architecture-llm-content-cu-voice)  
-> Last synced: 2026-07-29
+> Last synced: 2026-08-10
 
 ## Context & Decisions
 

@@ -1,7 +1,7 @@
 # Phase 17: Agent Knowledge Base Foundry Iq
 
 > Auto-generated from [`.planning/phases/17-agent-knowledge-base-foundry-iq`](../blob/main/.planning/phases/17-agent-knowledge-base-foundry-iq)  
-> Last synced: 2026-07-29
+> Last synced: 2026-08-10
 
 ## Context & Decisions
 

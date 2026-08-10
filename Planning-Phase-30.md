@@ -1,7 +1,7 @@
 # Phase 30: Unified Training Pinned Foundry Hcp Agent Kb Retrieval
 
 > Auto-generated from [`.planning/phases/30-unified-training-pinned-foundry-hcp-agent-kb-retrieval`](../blob/main/.planning/phases/30-unified-training-pinned-foundry-hcp-agent-kb-retrieval)  
-> Last synced: 2026-07-29
+> Last synced: 2026-08-10
 
 ## Context & Decisions
 
